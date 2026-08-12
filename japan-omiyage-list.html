@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omiyage list — Japan trip 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#22334A;
+    --indigo-deep:#182636;
+    --washi:#F4EEDF;
+    --washi-dim:#E9E1CB;
+    --hanko:#A6373C;
+    --hanko-dark:#7C2529;
+    --sumi:#2E2A24;
+    --gold:#B08D3E;
+    --moss:#5F6E45;
+    --line: rgba(46,42,36,0.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--indigo);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    color:var(--sumi);
+    padding:28px 16px 60px;
+  }
+  .wrap{max-width:720px;margin:0 auto;}
+  .masthead{
+    text-align:center;
+    color:var(--washi);
+    margin-bottom:22px;
+  }
+  .masthead .jp{
+    font-family:'Shippori Mincho', serif;
+    font-size:14px;
+    letter-spacing:0.35em;
+    color:var(--gold);
+    margin-bottom:6px;
+  }
+  .masthead h1{
+    font-family:'Shippori Mincho', serif;
+    font-weight:700;
+    font-size:28px;
+    margin:0 0 8px;
+  }
+  .masthead p{
+    font-size:13px;
+    color:#C9CFDA;
+    margin:0;
+  }
+  .progress{
+    max-width:720px;
+    margin:0 auto 22px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--washi);
+    font-size:13px;
+  }
+  .progress .bar{
+    flex:1;
+    height:6px;
+    background:rgba(244,238,223,0.18);
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .progress .bar-fill{
+    height:100%;
+    background:var(--hanko);
+    transition:width 0.3s ease;
+  }
+  .tabs{
+    display:flex;
+    justify-content:center;
+    gap:0;
+    margin-bottom:20px;
+  }
+  .tab{
+    font-family:'Shippori Mincho', serif;
+    font-size:14px;
+    padding:9px 22px;
+    background:var(--washi-dim);
+    color:var(--sumi);
+    border:1px solid var(--indigo-deep);
+    cursor:pointer;
+    opacity:0.55;
+  }
+  .tab:first-child{border-radius:999px 0 0 999px;}
+  .tab:last-child{border-radius:0 999px 999px 0;border-left:none;}
+  .tab.active{opacity:1;background:var(--washi);font-weight:700;}
+  .view{display:none;}
+  .view.active{display:block;}
+  .group-label{
+    color:var(--gold);
+    font-family:'Shippori Mincho', serif;
+    font-size:13px;
+    letter-spacing:0.12em;
+    margin:26px 0 10px;
+    padding-left:2px;
+  }
+  .group-label:first-child{margin-top:0;}
+  .card{
+    background:var(--washi);
+    border-radius:6px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    border-top:3px solid var(--hanko);
+    position:relative;
+    transition:opacity 0.2s;
+  }
+  .card.done{opacity:0.55;}
+  .stamp-btn{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:2px solid var(--hanko);
+    background:transparent;
+    flex:none;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Shippori Mincho', serif;
+    font-size:15px;
+    color:var(--hanko);
+    transform:scale(1);
+    transition:transform 0.15s ease;
+  }
+  .stamp-btn.stamped{
+    background:var(--hanko);
+    color:var(--washi);
+    transform:rotate(-8deg) scale(1.05);
+  }
+  .card-body{flex:1;min-width:0;}
+  .card-title-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .card-title{
+    font-family:'Shippori Mincho', serif;
+    font-weight:700;
+    font-size:16px;
+  }
+  .card.done .card-title{text-decoration:line-through;}
+  .qty{
+    font-size:12px;
+    color:var(--sumi);
+    background:var(--washi-dim);
+    padding:2px 9px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .note{font-size:13px;color:#5B5548;margin:6px 0 8px;line-height:1.5;}
+  .people-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+  .people-row.hidden{display:none;}
+  .reveal-btn{
+    font-size:12px;
+    background:rgba(34,51,74,0.08);
+    color:var(--indigo);
+    border:1px solid rgba(34,51,74,0.2);
+    border-radius:999px;
+    padding:3px 10px;
+    cursor:pointer;
+    margin-bottom:8px;
+    display:inline-block;
+  }
+  .reveal-btn:hover{background:rgba(34,51,74,0.14);}
+  .chip{
+    font-size:12px;
+    background:rgba(34,51,74,0.08);
+    padding:3px 9px;
+    border-radius:999px;
+    color:var(--indigo);
+  }
+  .chip.halal{background:rgba(95,110,69,0.15);color:var(--moss);}
+  .where{
+    font-size:12.5px;
+    color:var(--indigo);
+    display:flex;
+    gap:6px;
+    align-items:baseline;
+  }
+  .where b{color:var(--hanko-dark);font-weight:700;}
+  .person-card{
+    background:var(--washi);
+    border-radius:6px;
+    padding:12px 16px;
+    margin-bottom:8px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    border-top:3px solid var(--indigo);
+  }
+  .person-card.done{opacity:0.55;}
+  .person-info{flex:1;}
+  .person-name{font-family:'Shippori Mincho', serif;font-weight:700;font-size:15px;}
+  .person-card.done .person-name{text-decoration:line-through;}
+  .person-items{font-size:12.5px;color:#5B5548;margin-top:3px;}
+  .cost-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    font-size:12.5px;
+  }
+  .cost-amt{font-weight:700;color:var(--hanko-dark);}
+  .cost-note{color:#5B5548;}
+  .pay-badge{
+    margin-left:auto;
+    font-size:11px;
+    padding:2px 8px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .pay-cash{background:rgba(160,55,60,0.12);color:var(--hanko-dark);}
+  .pay-card{background:rgba(95,110,69,0.15);color:var(--moss);}
+  .budget-total{
+    background:var(--washi);
+    border-radius:6px;
+    padding:16px;
+    margin-bottom:18px;
+    border-top:3px solid var(--gold);
+  }
+  .budget-total .amt{
+    font-family:'Shippori Mincho', serif;
+    font-size:26px;
+    font-weight:700;
+    color:var(--hanko-dark);
+  }
+  .budget-total .sub{font-size:12.5px;color:#5B5548;margin-top:2px;}
+  .pay-note{
+    font-size:12.5px;
+    color:#C9CFDA;
+    margin:4px 0 14px;
+    line-height:1.5;
+  }
+    text-align:center;
+    color:#C9CFDA;
+    font-size:12px;
+    margin-top:26px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <div class="jp">お土産リスト</div>
+    <h1>Omiyage &amp; gift list</h1>
+    <p>Tohoku &amp; Tokyo trip — snacks, souvenirs, and family gifts to track</p>
+  </div>
+
+  <div class="progress">
+    <span id="progress-label">0 / 0 stamped</span>
+    <div class="bar"><div class="bar-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="shopping">Shopping list</div>
+    <div class="tab" data-tab="recipients">Gift recipients</div>
+    <div class="tab" data-tab="budget">Budget</div>
+  </div>
+
+  <div class="view active" id="view-shopping"></div>
+  <div class="view" id="view-recipients"></div>
+  <div class="view" id="view-budget"></div>
+
+  <div class="footnote">Tap the circle to stamp an item as bought or ready. Progress is saved automatically.</div>
+</div>
+
+<script>
+const items = [
+  {
+    id:'kunai', stop:'Edo Wonderland', stopNote:'Ninja/samurai theme park', title:'Plastic kunai knife',
+    qty:'5', note:'Novelty ninja souvenir. This is the most reliable spot on the whole route for it — no confirmed backup stop.',
+    people:['Brett','Yogan','Isac','Helen','Doris'],
+    cost:4000, costNote:'~¥800 each', pay:'card'
+  },
+  {
+    id:'jacket', stop:'Shisui Premium Outlets', stopNote:'Outlet mall', title:'Uniqlo jacket',
+    qty:'1', note:'Backup: Uniqlo flagship in Shibuya (last stop).',
+    people:['Helen'],
+    cost:6000, costNote:'¥3,990–8,990 depending on style', pay:'card'
+  },
+  {
+    id:'shoes_flowermountain', stop:'Shibuya', stopNote:'Onitsuka Tiger Shibuya — Jinnan Kyodo Building, ~5 min from Hachiko exit, also in Shibuya MODI', title:'Flower Mountain Yamano 3 (for yourself)', icon:'🥾',
+    qty:'1', note:'Beige-Army Green colorway, size 40. Flower Mountain is Japanese-designed but Italian-produced — try BEAMS Shibuya, a confirmed stockist right on your route. Their Togoshi (Shinagawa) store carries the full range if BEAMS is out of your size, but that\'s a detour off this itinerary.',
+    people:['Helen'],
+    cost:33000, costNote:'~$229 USD at EU list price (~¥33,000); Japan retail may vary slightly', pay:'card'
+  },
+  {
+    id:'shoes_onitsuka_nienen', stop:'Shibuya', stopNote:'Onitsuka Tiger Shibuya — Jinnan Kyodo Building, ~5 min from Hachiko exit, also in Shibuya MODI', title:'Onitsuka Tiger Mexico 66 TGRS (Nien En)', icon:'👟',
+    qty:'1', note:'Either colorway works — Black/Cream or Birch/Peacoat, both from the double-buckle Mary Jane TGRS line. Let her pick in-store since sizing/colorway availability varies.',
+    people:['Nien En'],
+    cost:15000, costNote:'~¥15,000 for the TGRS line', pay:'card'
+  },
+  {
+    id:'dad_shirt', stop:'Shisui Premium Outlets', stopNote:'Outlet mall', title:'Uniqlo shirt',
+    qty:'1', note:'For dad. Backup: Shibuya (last stop).',
+    people:['Dad'],
+    cost:3500, costNote:'¥2,990–4,990', pay:'card'
+  },
+  {
+    id:'vintage_pins', stop:'Kawagoe Old Town', stopNote:'Same bulk run', title:'Vintage/collectible pins (low priority)', icon:'📌',
+    qty:'—', note:'Opportunistic only — no reliable source found. Tokyo flea markets don\'t line up with this trip (Oedo Antique Market skips August entirely; your one Sunday, Aug 16, falls during the Tohoku leg anyway). Keep an eye on small curio shops here or at Ginzan Onsen, or browse Nakano Broadway/Mandarake near Shibuya if there\'s spare time — treat as a "if I stumble on it" find, not a planned stop.',
+    people:['Helen','Yongning','Isac'],
+    cost:0, costNote:'No budget set aside — opportunistic', pay:'cash'
+  },
+  {
+    id:'matcha', stop:'Kawagoe Old Town', stopNote:'Matcha specialty shops', title:'Matcha powder',
+    qty:'3', note:'Backup: Tsukiji Outer Market, next stop. Try Sawawa (has a tea-grinding mill out front) or Matsuzuen Chaho for local Kawagoe/Sayama matcha — ask for standard or culinary grade, not ceremonial/competition grade, to keep it affordable while still 100% pure matcha.',
+    people:['Shirying','Elvera','Doris'],
+    cost:3600, costNote:'~¥1,200 per tin (standard grade)', pay:'cash'
+  },
+  {
+    id:'snack_happyturn', stop:'Tsukiji Outer Market', stopNote:'Buy here rather than earlier at Sendai — less bulk to carry for the rest of the trip', title:'Kameda Seika Happy Turn', icon:'🍘',
+    qty:'1 bag ≈ 10–12 pieces, divide among the 10', note:'Sweet-savory rice cracker. Verified by Halal Navi (May 2026) against Kameda Seika\'s official ingredient list — no pork, no animal fat, no alcohol-derived ingredients, plant-based emulsifier. Not officially certified, but the most reliable ingredient-safe pick currently available in Japan.',
+    people:['Brother 1','Brother 2','Hui Shan','Yihui','Nicole','Shirying','Elvera','Mathew','Nien En','Doris'],
+    halal:true,
+    cost:400, costNote:'~¥400/bag', pay:'cash'
+  },
+  {
+    id:'snack_homepie', stop:'Tsukiji Outer Market', stopNote:'Same bulk run', title:'Fujiya Home Pie', icon:'🥧',
+    qty:'1 box ≈ 10–12 mini pies, divide among the 10', note:'Thin, individually wrapped butter pies. Same Halal Navi verification as Happy Turn — no pork, animal fat, or alcohol-derived ingredients per Fujiya\'s current ingredient disclosure. Pairs well with Happy Turn for variety.',
+    people:['Brother 1','Brother 2','Hui Shan','Yihui','Nicole','Shirying','Elvera','Mathew','Nien En','Doris'],
+    halal:true,
+    cost:350, costNote:'~¥350/box', pay:'cash'
+  },
+  {
+    id:'snack_kitkat', stop:'Tsukiji Outer Market', stopNote:'Same bulk run', title:'Kit Kat Japan (2–3 flavors)', icon:'🍫',
+    qty:'4 total — 2 for AIS team, 2 for home', note:'Small multipack covers this easily. Not halal-certified — Nestlé Japan does not disclose the source of its emulsifiers.',
+    people:['AIS team (2 shared)','Brother 1','Brother 2'],
+    cost:300, costNote:'~¥300 for a small multipack of 4', pay:'cash'
+  },
+
+  {
+    id:'snack_alfort', stop:'Tsukiji Outer Market', stopNote:'Same bulk run', title:'Bourbon Alfort mini chocolate', icon:'⛵',
+    qty:'1 bag ≈ 10–12 pieces, divide among the 10', note:'Individually wrapped sailboat-shaped chocolate biscuits. Also on the Halal Navi Muslim-friendly list — no pork, animal fat, or alcohol per Bourbon\'s current ingredient disclosure — but not certified, so same caveat as Happy Turn and Home Pie.',
+    people:['Brother 1','Brother 2','Hui Shan','Yihui','Nicole','Shirying','Elvera','Mathew','Nien En','Doris'],
+    halal:true,
+    cost:350, costNote:'~¥350/bag', pay:'cash'
+  },
+
+
+
+  {
+    id:'camera', stop:'Shibuya', stopNote:'Last stop — also at any convenience store earlier if you spot one', title:'Disposable camera',
+    qty:'2', note:'Sold at Lawson / FamilyMart too, so no rush if you see one sooner.',
+    people:['Helen','Yongning'],
+    cost:3800, costNote:'~¥1,900 each', pay:'card'
+  },
+  {
+    id:'mom_skincare', stop:'Shibuya', stopNote:'Last stop before heading home', title:'Face lift skincare',
+    qty:'1', note:'For mom — a cream/serum, not a device. Backup: airport duty-free as a last resort.',
+    people:['Mom'],
+    cost:4500, costNote:'¥3,000–6,000 for a face-lift cream/serum', pay:'card'
+  },
+  {
+    id:'gudetama', stop:'Shibuya', stopNote:'Last stop before heading home', title:'Gudetama merch', icon:'🥚',
+    qty:'1', note:'For Yongning. Try Don Quijote in Shibuya first (often cheaper than official Sanrio stores) — or detour one stop to the new Sanrio store in Harajuku if you want a bigger selection. Purchases over ¥5,000 at one store qualify for tax-free with your passport.',
+    people:['Yongning'],
+    cost:1500, costNote:'~¥1,000–3,000 depending on item (keychain vs plush)', pay:'card'
+  }
+];
+
+const stopOrder = ['Edo Wonderland','Shisui Premium Outlets','Kawagoe Old Town','Tsukiji Outer Market','Shibuya'];
+
+const aisSnackShared = 'Kit Kat (2 shared for the team)';
+const otherSnackAssort = 'Alfort / Happy Turn / Home Pie (halal-friendly)';
+
+const recipients = [
+  {name:'Brett', group:'AIS team', gifts:[aisSnackShared,'Plastic kunai knife']},
+  {name:'Yogan', group:'AIS team', gifts:[aisSnackShared,'Plastic kunai knife']},
+  {name:'Isac', group:'AIS team', gifts:[aisSnackShared,'Plastic kunai knife','Vintage watch — pending, check with him first']},
+  {name:'Jeremy', group:'AIS team', gifts:[aisSnackShared]},
+  {name:'Ben', group:'AIS team', gifts:[aisSnackShared]},
+  {name:'Helen (you)', group:'AIS team', gifts:[aisSnackShared,'Plastic kunai knife','Disposable camera','Uniqlo jacket','Flower Mountain Yamano 3 shoes','Vintage/collectible pins (low priority)']},
+  {name:'Doris', group:'AIS team', gifts:[aisSnackShared,'Plastic kunai knife','Matcha powder',otherSnackAssort]},
+  {name:'7 more AIS teammates', group:'AIS team', gifts:[aisSnackShared+' only']},
+  {name:'Hui Shan', group:'Friends', gifts:[otherSnackAssort]},
+  {name:'Yihui', group:'Friends', gifts:[otherSnackAssort]},
+  {name:'Shirying', group:'Friends', gifts:[otherSnackAssort,'Matcha powder']},
+  {name:'Mathew', group:'Friends', gifts:[otherSnackAssort]},
+  {name:'Elvera', group:'Friends', gifts:[otherSnackAssort,'Matcha powder']},
+  {name:'Nien En', group:'Friends', gifts:[otherSnackAssort,'Onitsuka Tiger Mexico 66 TGRS']},
+  {name:'Nicole', group:'Friends', gifts:[otherSnackAssort]},
+  {name:'Yongning', group:'Friends', gifts:['Disposable camera','Gudetama merch']},
+  {name:'Mom', group:'Family', gifts:['Face lift skincare']},
+  {name:'Dad', group:'Family', gifts:['Uniqlo shirt']},
+  {name:'Brother 1', group:'Family', gifts:[otherSnackAssort+' (home share)','Kit Kat (home share)']},
+  {name:'Brother 2', group:'Family', gifts:[otherSnackAssort+' (home share)','Kit Kat (home share)']}
+];
+
+let state = { shopping:{}, recipients:{} };
+
+async function loadState(){
+  try{
+    const raw = localStorage.getItem('japan-gift-shopping-state');
+    if(raw) state = JSON.parse(raw);
+  }catch(e){ console.error('load failed', e); }
+  render();
+}
+
+async function saveState(){
+  try{ localStorage.setItem('japan-gift-shopping-state', JSON.stringify(state)); }
+  catch(e){ console.error('save failed', e); }
+}
+
+function groupBy(arr, key){
+  const out = {};
+  arr.forEach(x=>{ (out[x[key]] = out[x[key]] || []).push(x); });
+  return out;
+}
+
+function renderShopping(){
+  const el = document.getElementById('view-shopping');
+  const groups = groupBy(items, 'stop');
+  let html = '';
+  stopOrder.forEach((stop, idx)=>{
+    if(!groups[stop]) return;
+    const isLast = idx === stopOrder.length - 1;
+    html += `<div class="group-label">${idx+1}. ${stop}${isLast?' — last chance':''}<br><span style="font-size:11px;color:#B9C1CE;letter-spacing:0.02em;">${groups[stop][0].stopNote}</span></div>`;
+    groups[stop].forEach(it=>{
+      const done = !!state.shopping[it.id];
+      html += `<div class="card ${done?'done':''}">
+        <button class="stamp-btn ${done?'stamped':''}" data-shop="${it.id}">${done?'済':''}</button>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">${it.icon?it.icon+' ':''}${it.title}</span>
+            <span class="qty">${it.qty}</span>
+          </div>
+          ${it.note?`<div class="note">${it.note}</div>`:''}
+          <button class="reveal-btn" data-reveal="${it.id}">👥 Who's this for?</button>
+          <div class="people-row hidden" id="people-${it.id}">
+            ${it.people.map(p=>`<span class="chip ${it.halal?'halal':''}">${p}</span>`).join('')}
+          </div>
+          <div class="cost-row"><span class="cost-amt">~¥${it.cost.toLocaleString()}</span><span class="cost-note">${it.costNote}</span><span class="pay-badge pay-${it.pay}">${it.pay==='cash'?'Cash likely':'Card OK'}</span></div>
+        </div>
+      </div>`;
+    });
+  });
+  el.innerHTML = html;
+}
+
+function renderRecipients(){
+  const el = document.getElementById('view-recipients');
+  const groups = groupBy(recipients, 'group');
+  const order = ['AIS team','Friends','Family'];
+  let html = '';
+  order.forEach(g=>{
+    if(!groups[g]) return;
+    html += `<div class="group-label">${g}</div>`;
+    groups[g].forEach(r=>{
+      const done = !!state.recipients[r.name];
+      html += `<div class="person-card ${done?'done':''}">
+        <button class="stamp-btn ${done?'stamped':''}" data-recip="${r.name}">${done?'済':''}</button>
+        <div class="person-info">
+          <div class="person-name">${r.name}</div>
+          <div class="person-items">${r.gifts.join(' · ')}</div>
+        </div>
+      </div>`;
+    });
+  });
+  el.innerHTML = html;
+}
+
+function updateProgress(){
+  const shopVals = Object.values(state.shopping).filter(Boolean).length;
+  const recipVals = Object.values(state.recipients).filter(Boolean).length;
+  const total = items.length + recipients.length;
+  const done = shopVals + recipVals;
+  document.getElementById('progress-label').textContent = `${done} / ${total} stamped`;
+  document.getElementById('progress-fill').style.width = (total? (done/total*100):0) + '%';
+}
+
+function renderBudget(){
+  const el = document.getElementById('view-budget');
+  const total = items.reduce((s,it)=>s+it.cost,0);
+  const myr = Math.round(total*0.0259);
+  let html = `<div class="budget-total">
+    <div class="amt">~¥${total.toLocaleString()}</div>
+    <div class="sub">roughly RM${myr.toLocaleString()} at today's rate — treat as a planning estimate, actual prices vary by shop</div>
+  </div>
+  <div class="pay-note">Cash tends to work better at old-town streets, market stalls, and theme-park stalls (Kawagoe, Tsukiji, Edo Wonderland). Chain stores — Uniqlo, the outlet mall, convenience stores, Shibuya retail — take Wise card without issue. Carry roughly ¥15,000–20,000 in cash for the cash-leaning stops and put everything else on the card.</div>
+  <div class="pay-note"><b style="color:var(--gold);">Weight check (25kg limit, 8-day trip):</b> all gift items together are roughly 7–9kg — 2 pairs of shoes (~2–2.5kg) and the Tokyo Banana boxes (~1.2kg, fragile) are the bulkiest. Your personal clothing/toiletries for 8 days typically run ~8–10kg, so total is likely 16–19kg out of 25kg — should fit, but weigh your bag before the return flight to be safe. Consider asking the shoe shop to skip the box, and pack the banana boxes on top so they don't get crushed.</div>`;
+  const groups = groupBy(items, 'stop');
+  stopOrder.forEach((stop, idx)=>{
+    if(!groups[stop]) return;
+    const stopTotal = groups[stop].reduce((s,it)=>s+it.cost,0);
+    html += `<div class="group-label">${idx+1}. ${stop} — ~¥${stopTotal.toLocaleString()}</div>`;
+    groups[stop].forEach(it=>{
+      html += `<div class="card" style="border-top-color:var(--gold);">
+        <div class="card-body" style="margin-left:0;">
+          <div class="card-title-row">
+            <span class="card-title">${it.title}</span>
+            <span class="cost-amt">~¥${it.cost.toLocaleString()}</span>
+          </div>
+          <div class="cost-row"><span class="cost-note">${it.costNote}</span><span class="pay-badge pay-${it.pay}">${it.pay==='cash'?'Cash likely':'Card OK'}</span></div>
+        </div>
+      </div>`;
+    });
+  });
+  el.innerHTML = html;
+}
+
+function render(){
+  renderShopping();
+  renderRecipients();
+  renderBudget();
+  updateProgress();
+}
+
+document.addEventListener('click', (e)=>{
+  const revealBtn = e.target.closest('[data-reveal]');
+  if(revealBtn){
+    const id = revealBtn.getAttribute('data-reveal');
+    const row = document.getElementById('people-'+id);
+    row.classList.toggle('hidden');
+    revealBtn.textContent = row.classList.contains('hidden') ? "👥 Who's this for?" : "🙈 Hide names";
+    return;
+  }
+  const shopBtn = e.target.closest('[data-shop]');
+  if(shopBtn){
+    const id = shopBtn.getAttribute('data-shop');
+    state.shopping[id] = !state.shopping[id];
+    saveState();
+    render();
+    return;
+  }
+  const recipBtn = e.target.closest('[data-recip]');
+  if(recipBtn){
+    const name = recipBtn.getAttribute('data-recip');
+    state.recipients[name] = !state.recipients[name];
+    saveState();
+    render();
+    return;
+  }
+  const tab = e.target.closest('.tab');
+  if(tab){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('view-'+tab.dataset.tab).classList.add('active');
+  }
+});
+
+loadState();
+</script>
+</body>
+</html>
